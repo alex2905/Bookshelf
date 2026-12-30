@@ -15,6 +15,7 @@
 
 <main id="app" hidden><div class="wrap"><nav role="tablist"><button role="tab" data-v="mine">My shelf</button><button role="tab" data-v="all">Everyone</button><button role="tab" data-v="people">Friends</button></nav>
 <p id="msg" role="status" hidden></p>
+<section id="now" class="card"><h2>Reading now</h2><ul id="nowl"></ul><button id="log" class="go">Start or finish a book</button></section>
 <div class="tools" id="tools"><input id="q" type="search" aria-label="Search" placeholder="Title, author, ISBN or note">
 <select id="fs" aria-label="Status"></select><select id="ff" aria-label="Format"></select><select id="fp" aria-label="Person"></select><select id="so" aria-label="Sort"></select>
 <select id="look" aria-label="Look"><option value="cover">Covers</option><option value="spine">Spines</option></select>
@@ -37,10 +38,18 @@
 <form id="isbnf" class="inline"><input id="isbn" inputmode="numeric" aria-label="ISBN" placeholder="Or type the ISBN"><button>Look up</button></form>
 <ul id="got"></ul><div class="end"><button id="sdone" class="go">Review</button><button id="sstop" class="bare">Cancel</button></div></dialog>
 
+<dialog id="dlog" aria-labelledby="hl"><h2 id="hl">Start or finish a book</h2>
+<div id="l1"><label class="big file"><input type="file" id="l-pic" accept="image/*"><b>Add a photo</b><small>With the barcode in the picture, the book is recognised. Otherwise you pick it from a list.</small></label>
+<p id="lmsg" role="status"></p><ul id="lnow" class="picks"></ul>
+<form id="lform" class="inline"><input id="l-name" aria-label="Book name" placeholder="Or type the book’s name" maxlength="300" autocomplete="off"><button>Find</button></form><ul id="lhits" class="picks"></ul></div>
+<div id="l2" hidden><p id="lbook"></p><p id="lwhy" class="hint"></p><div class="two"><label>Date<input id="l-date" type="date" required></label><label id="lfw">Format<select id="l-format"></select></label><label id="lrw">Rating, if you finished<select id="l-rating"><option value="0">–</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label></div>
+<p id="lerr" role="alert"></p><div class="end"><button id="l-start">Start reading</button><button id="l-end">I finished it</button><button id="l-back" class="bare">Back</button></div></div>
+<div class="end"><button class="bare" data-close>Close</button></div></dialog>
+
 <dialog id="ded" aria-labelledby="he"><h2 id="he"></h2><form id="form"><div class="two">
 <label class="w">Title<input id="e-title" required maxlength="300"></label><label class="w">Author<input id="e-author" maxlength="200"></label><div class="w row" id="e-f"></div>
 <label>Status<select id="e-status"></select></label><label>Rating<select id="e-rating"><option value="0">–</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
-<label>Finished on<input id="e-finished" type="date"></label><label>ISBN<input id="e-isbn" inputmode="numeric" maxlength="20"></label>
+<label>Started on<input id="e-started" type="date"></label><label>Finished on<input id="e-finished" type="date"></label><label>ISBN<input id="e-isbn" inputmode="numeric" maxlength="20"></label>
 <label class="w">Link to read it<input id="e-url" type="url" pattern="https://.*" title="A link that starts with https://" placeholder="https://"></label>
 <label class="w">Cover image link<input id="e-cover" type="url" pattern="https://.*" title="A link that starts with https://" placeholder="Filled in when a cover is found"></label>
 <label class="w">Note (friends can see it)<textarea id="e-note" rows="3" maxlength="2000"></textarea></label>

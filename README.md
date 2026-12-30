@@ -32,6 +32,12 @@ You see your own books and those of friends you are connected with. Send a frien
 
 Every book is marked. Only a paper copy can be offered for borrowing, and the database enforces that. New paper books are offered by default; untick this when you import, or in a single book.
 
+## Start and finish dates
+
+"Start or finish a book" takes a photo or a name. The first time starts the book, the next time finishes it, each with today's date unless you change it. A photo is recognised by its barcode, on your device; the photo itself is not stored or uploaded. Without a barcode you pick the book from a list. One reading period is kept per book.
+
+If you ran `schema.sql` before start dates were added, run this once: `alter table public.books add column if not exists started date;`
+
 ## Importing from 산책 (Sanchaek)
 
 Export the Excel-compatible file in 산책, then use Add books > Upload a list. If the app does not recognise the columns, it shows the first rows and asks which one is the title.

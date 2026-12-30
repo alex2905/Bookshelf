@@ -1,9 +1,9 @@
 // Where books are kept: Supabase when config.js is filled in, otherwise this browser only.
 const Store = (() => {
   const c = window.CONFIG || {}, local = !(c.supabaseUrl && c.supabaseKey);
-  const FIELDS = ['id','title','author','formats','status','rating','finished','isbn','asin','cover','url','note','lend','created'];
+  const FIELDS = ['id','title','author','formats','status','rating','started','finished','isbn','asin','cover','url','note','lend','created'];
   const row = b => { const o = {}; for (const k of FIELDS) if (b[k] !== undefined) o[k] = b[k];
-    o.finished = o.finished || null; if ('lend' in o) o.lend = !!o.lend && (o.formats || []).includes('paper'); if (!/^https:\/\//.test(o.cover || '')) o.cover = ''; if (!/^https:\/\//.test(o.url || '')) o.url = ''; return o; };
+    o.started = o.started || null; o.finished = o.finished || null; if ('lend' in o) o.lend = !!o.lend && (o.formats || []).includes('paper'); if (!/^https:\/\//.test(o.cover || '')) o.cover = ''; if (!/^https:\/\//.test(o.url || '')) o.url = ''; return o; };
   if (local) {
     const read = () => JSON.parse(localStorage.getItem('books') || '[]'), write = l => localStorage.setItem('books', JSON.stringify(l));
     return { local, session: async () => true, load: async () => ({ me: 'me', people: [{ id: 'me', name: 'You' }], books: read().map(b => ({ ...b, owner: 'me' })), code: '' }),

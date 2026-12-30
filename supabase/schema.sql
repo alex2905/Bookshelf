@@ -22,6 +22,7 @@ create table public.books (
   formats text[] not null default '{}' check (formats <@ array['paper','kindle','ebook','audio']),
   status text not null default 'read' check (status in ('read','reading','want')),
   rating smallint not null default 0 check (rating between 0 and 5),
+  started date,
   finished date,
   isbn text not null default '' check (char_length(isbn) <= 20),
   asin text not null default '' check (char_length(asin) <= 20),
