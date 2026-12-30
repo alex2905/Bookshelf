@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bookshelf</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffd23f">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css"></head><body>
+<header class="wrap"><div><h1>Bookshelf</h1><p id="count" role="status">&nbsp;</p></div>
+<button id="scan">Scan</button><button id="add" class="go">Add books</button></header>
+
+<div id="gate" class="wrap" hidden><form id="auth" class="card"><h2 id="ah">Sign in</h2>
+<label id="nw" hidden>Your name, as friends see it<input id="a-n" maxlength="60" autocomplete="name"></label>
+<label>Email<input id="a-e" type="email" required autocomplete="email"></label>
+<label>Password<input id="a-p" type="password" required minlength="8" autocomplete="current-password"></label>
+<p id="aerr" role="alert"></p><div class="end"><button class="go" id="abtn">Sign in</button><button type="button" class="bare" id="aswap">Create an account</button></div></form></div>
+
+<main id="app" hidden><div class="wrap"><nav role="tablist"><button role="tab" data-v="mine">My shelf</button><button role="tab" data-v="all">Everyone</button><button role="tab" data-v="people">Friends</button></nav>
+<p id="msg" role="status" hidden></p>
+<div class="tools" id="tools"><input id="q" type="search" aria-label="Search" placeholder="Title, author, ISBN or note">
+<select id="fs" aria-label="Status"></select><select id="ff" aria-label="Format"></select><select id="fp" aria-label="Person"></select><select id="so" aria-label="Sort"></select>
+<select id="look" aria-label="Look"><option value="cover">Covers</option><option value="spine">Spines</option></select>
+<label class="tick" id="lendw"><input type="checkbox" id="fl">Paper books I can borrow</label></div>
+<div id="empty" class="card" hidden></div></div>
+<div id="shelf"></div><div class="wrap"><ul id="list"></ul><div id="ppl"></div>
+<div id="foot" class="end"><button id="covers" class="bare">Find missing covers</button><button id="csv" class="bare">Export as CSV</button></div></div></main>
+
+<dialog id="dadd" aria-labelledby="ha"><h2 id="ha">Add books</h2>
+<div id="s1"><button id="b-scan" class="big"><b>Scan barcodes</b><small>Point the camera at the back cover, one book after another</small></button>
+<label class="big file"><input type="file" id="fcsv" accept=".csv,.tsv,.txt,.xlsx,.xls"><b>Upload a list</b><small>CSV or Excel from a Kindle exporter, 산책, Goodreads or another book app</small></label>
+<label>Or paste titles, one per line: Title - Author<textarea id="ptxt" rows="4"></textarea></label>
+<div class="end"><button id="bpaste" class="go">Read the list</button><button id="bone">Enter one book</button><button class="bare" data-close>Close</button></div></div>
+<div id="s2" hidden><p id="rmsg" role="status"></p><div class="two"><label>Status, if none is given<select id="rs"></select></label><label>Format, if none is given<select id="rf"></select></label></div>
+<label class="tick"><input type="checkbox" id="rl" checked>Friends can borrow the new paper books</label><div id="rev"></div><div class="end"><button id="bsave" class="go"></button><button id="bback" class="bare">Back</button></div></div>
+<div id="s3" hidden><p>Which column is which? The first rows are shown.</p><div class="scroll"><table id="prev"></table></div><div class="two"><label>Title<select id="c-title"></select></label><label>Author<select id="c-author"></select></label><label>ISBN<select id="c-isbn"></select></label><label>Finished on<select id="c-finished"></select></label></div><label class="tick"><input type="checkbox" id="c-head" checked>The first row holds headings</label><div class="end"><button id="cgo" class="go">Continue</button><button id="cback" class="bare">Back</button></div></div>
+<p id="busy" role="status" hidden></p></dialog>
+
+<dialog id="dscan" aria-labelledby="hs"><h2 id="hs">Scan barcodes</h2><div id="cam"><video id="vid" playsinline muted></video></div><p id="smsg" role="status"></p>
+<form id="isbnf" class="inline"><input id="isbn" inputmode="numeric" aria-label="ISBN" placeholder="Or type the ISBN"><button>Look up</button></form>
+<ul id="got"></ul><div class="end"><button id="sdone" class="go">Review</button><button id="sstop" class="bare">Cancel</button></div></dialog>
+
+<dialog id="ded" aria-labelledby="he"><h2 id="he"></h2><form id="form"><div class="two">
+<label class="w">Title<input id="e-title" required maxlength="300"></label><label class="w">Author<input id="e-author" maxlength="200"></label><div class="w row" id="e-f"></div>
+<label>Status<select id="e-status"></select></label><label>Rating<select id="e-rating"><option value="0">–</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
+<label>Finished on<input id="e-finished" type="date"></label><label>ISBN<input id="e-isbn" inputmode="numeric" maxlength="20"></label>
+<label class="w">Link to read it<input id="e-url" type="url" pattern="https://.*" title="A link that starts with https://" placeholder="https://"></label>
+<label class="w">Cover image link<input id="e-cover" type="url" pattern="https://.*" title="A link that starts with https://" placeholder="Filled in when a cover is found"></label>
+<label class="w">Note (friends can see it)<textarea id="e-note" rows="3" maxlength="2000"></textarea></label>
+<label class="tick w" id="lendrow"><input type="checkbox" id="e-lend">Friends can borrow the paper copy</label><p class="w hint" id="nolend">E-books and audiobooks show as not for lending.</p></div>
+<div class="end"><button class="go">Save</button><a id="open" target="_blank" rel="noopener">Open to read</a><button type="button" id="del" class="bare">Remove</button><button type="button" class="bare" data-close>Close</button></div></form></dialog>
+
+<dialog id="dinf" aria-labelledby="hi"><h2 id="hi"></h2><div id="inf"></div><div class="end"><button id="want" class="go">Add to my want-to-read</button><button class="bare" data-close>Close</button></div></dialog>
+<dialog id="dyes" aria-labelledby="hy"><h2 id="hy"></h2><p id="ytxt"></p><div class="end"><button id="yes" class="go"></button><button class="bare" data-close>Cancel</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="config.js"></script><script src="vendor/supabase.js"></script><script src="store.js"></script><script src="books.js"></script><script src="scan.js"></script><script src="app.js"></script>
+</body></html>
