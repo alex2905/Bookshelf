@@ -3,5 +3,6 @@
 window.CONFIG = {
   supabaseUrl: '',
   supabaseKey: '',
+  // Never put a Claude API key in this file: it is public. Each person enters their own in the app.
   googleBooksKey: '' // optional, finds more books and covers
 };

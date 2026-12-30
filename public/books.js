@@ -40,6 +40,17 @@ const Books = (() => {
   async function search(q) { const seen = new Set(), out = [], add = b => { const k = key(b); if (b.title && !seen.has(k)) { seen.add(k); out.push(b); } };
     const [o, g] = await Promise.all([quiet(get(`https://openlibrary.org/search.json?limit=5&fields=title,author_name,cover_i&q=${encodeURIComponent(q)}`).then(x => x.json())), quiet(google(q))]);
     (o?.docs || []).forEach(d => add({ title: String(d.title || '').slice(0, 300), author: (d.author_name || []).slice(0, 2).join(', ').slice(0, 200), cover: olCover(d.cover_i) })); (g || []).forEach(b => add({ title: b.title.slice(0, 300), author: b.author.slice(0, 200), cover: b.cover })); return out.slice(0, 5); }
+  const ol = async p => ((await (await get('https://openlibrary.org/search.json?limit=6&fields=title,author_name,cover_i&' + p)).json()).docs || []).map(d => ({ title: String(d.title || '').slice(0, 300), author: (d.author_name || []).slice(0, 2).join(', ').slice(0, 200), all: (d.author_name || []).join(' '), cover: olCover(d.cover_i) })).filter(d => d.title);
+  const look = async q => (await quiet(ol('q=' + encodeURIComponent(q)))) || [];
+  // Is this title and author a real book? Gives its cover, and the catalogue's spelling if ours was slightly off.
+  async function check(b) { const en = encodeURIComponent, ti = bare(b.title).split(/[:–—]| - /)[0].trim(), latin = s => /[a-z]/i.test(s), other = (x, y) => x && y && latin(x) !== latin(y);
+    const good = d => same(b, d.title, d.all ?? d.author) || flat(ti) === flat(d.title) && (!b.author || other(b.author, d.author)), pick = l => { const g = (l || []).filter(good); return g.find(d => d.cover) || g[0]; };
+    const mk = d => ({ author: b.author || d.author, cover: d.cover || '' });
+    let d = pick(await quiet(ol(`title=${en(ti)}${b.author ? '&author=' + en(b.author.split(/[,;&]/)[0]) : ''}`))); if (d?.cover) return mk(d);
+    const more = await look(`${ti} ${b.author}`), e = pick(more); if (e && (e.cover || !d)) return mk(e); if (d) return mk(d);
+    const g = pick((await quiet(google(`intitle:"${ti}"${b.author ? ` inauthor:"${b.author.split(/[,;&]/)[0]}"` : ''}`)) || []).map(x => ({ ...x, title: x.short || x.title }))); if (g) return mk(g);
+    const w = s => new Set(String(s || '').normalize('NFKC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x => x.length > 2)), A = w(ti), P = w(b.author); for (const c of more) { const B = w(c.title.split(':')[0]), n = [...A].filter(x => B.has(x)).length; if (n >= 2 && n / Math.max(A.size, B.size) >= .7 && [...w(c.all)].some(x => P.has(x))) return { title: c.title, author: c.author, cover: c.cover }; }
+    return null; }
   // A cover counts only when title and author both match, so a wrong one is never shown.
   const same = (b, t, a) => { const cut = s => flat(bare(s).split(/[:–—]| - /)[0]), x = flat(bare(b.title)), y = flat(bare(t)); if (!x || !(x === y || x === cut(t) || cut(b.title) === y)) return false;
     const n = s => new Set(String(s || '').normalize('NFKC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(z => z.length > 1)), p = n(b.author), q = n(a); return !!p.size && [...p].some(z => q.has(z)); };
@@ -50,5 +61,5 @@ const Books = (() => {
     for (const d of r?.docs || []) if (d.cover_i > 0 && same(b, d.title, (d.author_name || []).join(' '))) return olCover(d.cover_i);
     for (const g of await t(google(`intitle:"${ti}" inauthor:"${au}"`)) || []) if (g.cover && same(b, g.short, g.author)) return g.cover;
     if (failed && !r) throw Error('offline'); return ''; }
-  return { flat, key, file, table, text, byIsbn, search, cover };
+  return { flat, key, file, table, text, byIsbn, search, look, check, cover };
 })();

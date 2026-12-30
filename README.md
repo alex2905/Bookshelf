@@ -34,9 +34,16 @@ Every book is marked. Only a paper copy can be offered for borrowing, and the da
 
 ## Start and finish dates
 
-"Start or finish a book" takes a photo or a name. The first time starts the book, the next time finishes it, each with today's date unless you change it. A photo is recognised by its barcode, on your device; the photo itself is not stored or uploaded. Without a barcode you pick the book from a list. One reading period is kept per book.
+"Start or finish a book" takes a photo or a name. The first time starts the book, the next time finishes it, each with today's date unless you change it. A photo can show the barcode, the cover or the spine. One reading period is kept per book.
 
 If you ran `schema.sql` before start dates were added, run this once: `alter table public.books add column if not exists started date;`
+
+## Photos of covers and shelves
+
+Barcodes are always read on the device. For covers and spines there are two ways, and both check every guess against Open Library and Google Books:
+
+- **On the phone (default):** free and private, using Tesseract. The first photo downloads about 7 MB. It suits clear, plain lettering, not artistic covers or vertical Korean spines.
+- **By Claude:** each person enters their own Claude API key in the app (Add books > Photo reading). The photo is then sent to Anthropic. The key stays in that browser's storage. Never put a Claude key into `config.js` or this repository. For a group, a server function that holds one key is the better set-up.
 
 ## Importing from 산책 (Sanchaek)
 
@@ -53,4 +60,4 @@ Export the Excel-compatible file in 산책, then use Add books > Upload a list. 
 - **Titles** by ISBN also use the German National Library. Korean ISBNs are often missing from all three.
 - **Privacy:** ISBNs, titles and authors are sent to those services to look books up, and cover images load from them.
 
-Bundled libraries: supabase-js 2.121.0, ZXing 0.21.3, SheetJS 0.18.5.
+Bundled libraries: supabase-js 2.121.0, ZXing 0.21.3, SheetJS 0.18.5, Tesseract.js 7.0.0 with English, German and Korean data.

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Bookshelf</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffd23f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: https://*.supabase.co https://openlibrary.org https://www.googleapis.com https://services.dnb.de https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="app.css"></head><body>
@@ -26,8 +27,11 @@
 
 <dialog id="dadd" aria-labelledby="ha"><h2 id="ha">Add books</h2>
 <div id="s1"><button id="b-scan" class="big"><b>Scan barcodes</b><small>Point the camera at the back cover, one book after another</small></button>
+<label class="big file"><input type="file" id="fpic" accept="image/*" multiple><b>Photograph covers or a shelf</b><small>Guesses title and author, then checks each book online</small></label>
 <label class="big file"><input type="file" id="fcsv" accept=".csv,.tsv,.txt,.xlsx,.xls"><b>Upload a list</b><small>CSV or Excel from a Kindle exporter, 산책, Goodreads or another book app</small></label>
 <label>Or paste titles, one per line: Title - Author<textarea id="ptxt" rows="4"></textarea></label>
+<details id="ai"><summary>Photo reading: <span id="aimode"></span></summary><p class="hint">Without a key, text is read on this phone. That is free, but only suits clear, plain lettering. With your own Claude API key, photos go to Anthropic, which reads shelves and artistic covers far better, for about 1 to 3 US cents a photo. The key is kept only in this browser. Set a low spending limit for it, and don’t use this on a shared device.</p>
+<label>Claude API key<input id="aikey" type="password" autocomplete="off" placeholder="sk-ant-…"></label><div class="end"><button id="aisave" type="button">Save key</button><button id="aidel" type="button" class="bare">Remove key</button></div></details>
 <div class="end"><button id="bpaste" class="go">Read the list</button><button id="bone">Enter one book</button><button class="bare" data-close>Close</button></div></div>
 <div id="s2" hidden><p id="rmsg" role="status"></p><div class="two"><label>Status, if none is given<select id="rs"></select></label><label>Format, if none is given<select id="rf"></select></label></div>
 <label class="tick"><input type="checkbox" id="rl" checked>Friends can borrow the new paper books</label><div id="rev"></div><div class="end"><button id="bsave" class="go"></button><button id="bback" class="bare">Back</button></div></div>
@@ -39,7 +43,7 @@
 <ul id="got"></ul><div class="end"><button id="sdone" class="go">Review</button><button id="sstop" class="bare">Cancel</button></div></dialog>
 
 <dialog id="dlog" aria-labelledby="hl"><h2 id="hl">Start or finish a book</h2>
-<div id="l1"><label class="big file"><input type="file" id="l-pic" accept="image/*"><b>Add a photo</b><small>With the barcode in the picture, the book is recognised. Otherwise you pick it from a list.</small></label>
+<div id="l1"><label class="big file"><input type="file" id="l-pic" accept="image/*"><b>Add a photo</b><small>Front cover, spine or barcode. The book is guessed, then checked online.</small></label>
 <p id="lmsg" role="status"></p><ul id="lnow" class="picks"></ul>
 <form id="lform" class="inline"><input id="l-name" aria-label="Book name" placeholder="Or type the book’s name" maxlength="300" autocomplete="off"><button>Find</button></form><ul id="lhits" class="picks"></ul></div>
 <div id="l2" hidden><p id="lbook"></p><p id="lwhy" class="hint"></p><div class="two"><label>Date<input id="l-date" type="date" required></label><label id="lfw">Format<select id="l-format"></select></label><label id="lrw">Rating, if you finished<select id="l-rating"><option value="0">–</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label></div>
@@ -59,5 +63,5 @@
 <dialog id="dinf" aria-labelledby="hi"><h2 id="hi"></h2><div id="inf"></div><div class="end"><button id="want" class="go">Add to my want-to-read</button><button class="bare" data-close>Close</button></div></dialog>
 <dialog id="dyes" aria-labelledby="hy"><h2 id="hy"></h2><p id="ytxt"></p><div class="end"><button id="yes" class="go"></button><button class="bare" data-close>Cancel</button></div></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-<script src="config.js"></script><script src="vendor/supabase.js"></script><script src="store.js"></script><script src="books.js"></script><script src="scan.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="vendor/supabase.js"></script><script src="store.js"></script><script src="books.js"></script><script src="vision.js"></script><script src="scan.js"></script><script src="app.js"></script>
 </body></html>
