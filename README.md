@@ -33,6 +33,7 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 
 **Ideas for later**
 
+- [ ] Books to read later: a list of its own, quick adding by photo, barcode or name, and one tap to start reading (today there is only the "Want to read" status)
 - [ ] A Korean book source for missing titles and covers
 - [ ] Password reset by email (needs a mail service)
 - [ ] One shared Claude key on the server, so friends don't need their own
