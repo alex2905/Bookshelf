@@ -64,7 +64,7 @@ async function boot() { let on; try { on = await Store.session(); } catch { on =
 document.addEventListener('visibilitychange', () => { if (!document.hidden && me && !Store.local && Date.now() - loadedAt > 30000 && !document.querySelector('dialog[open]') && !document.activeElement?.closest('#ppl')) load().catch(() => {}); });
 
 /* find covers, one book a second to stay within the free limits */
-async function hunt() { if (hunting) return; hunting = true; const todo = mine().filter(b => !b.cover); let n = 0, got = 0, bad = 0, batch = []; const flush = async () => { const l = batch; batch = []; if (l.length) await save(l.map(x => ({ ...books.find(b => b.id === x.id), cover: x.cover })).filter(b => b.title)); };
+async function hunt() { const todo = mine().filter(b => !b.cover); if (hunting || !todo.length) return; hunting = true; let n = 0, got = 0, bad = 0, batch = []; const flush = async () => { const l = batch; batch = []; if (l.length) await save(l.map(x => ({ ...books.find(b => b.id === x.id), cover: x.cover })).filter(b => b.title)); };
   $('msg').hidden = false; try { for (const b of todo) { $('msg').textContent = `Finding covers: ${n++} of ${todo.length}. Keep this page open.`; try { const c = await Books.cover(b); bad = 0; if (c) { batch.push({ id: b.id, cover: c }); got++; } } catch { if (++bad > 4) break; } if (batch.length > 7) await flush(); await new Promise(r => setTimeout(r, 1000)); } await flush(); $('msg').textContent = bad > 4 ? 'The cover sites can’t be reached right now. Try again later.' : `Found ${got} of ${todo.length} covers.`; } catch (e) { oops(e); $('msg').hidden = true; } hunting = false; render(); }
 $('covers').onclick = hunt;
 
