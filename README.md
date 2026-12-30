@@ -6,6 +6,39 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 - `supabase/schema.sql`: the database tables and access rules.
 - `.github/workflows/pages.yml`: publishes `public/` to GitHub Pages on every push to `main`.
 
+## To do
+
+**Test on a phone**
+
+- [ ] Scan barcodes with the real camera
+- [ ] Photograph a cover and a shelf of 5 to 10 books, without a Claude key
+- [ ] Import a real 산책 (Sanchaek) export
+- [ ] Import the Kindle list
+- [ ] Start and finish a book, and check both dates
+
+**Better photo reading (optional)**
+
+- [ ] Create a Claude API key at platform.claude.com, add credit and set a low spending limit
+- [ ] Enter the key in the app under Add books > Photo reading (never in this repository)
+- [ ] Repeat the cover and shelf test, including Korean books
+
+**Share with friends**
+
+- [ ] Create the Supabase project in an EU region and run `supabase/schema.sql`
+- [ ] Turn off "Confirm email" in Supabase
+- [ ] Put the project URL and publishable key into `public/config.js`
+- [ ] Export the trial shelf as CSV and import it into the shared version
+- [ ] Test sharing and borrowing with one friend, then invite the others
+- [ ] Turn off new sign-ups once everyone has joined
+
+**Ideas for later**
+
+- [ ] A Korean book source for missing titles and covers
+- [ ] Password reset by email (needs a mail service)
+- [ ] One shared Claude key on the server, so friends don't need their own
+- [ ] Keep every reading period when a book is read again
+- [ ] Mark who has borrowed a book, and since when
+
 ## Try it first (no accounts)
 
 Put `public/` online (step 4) without changing `config.js`. Books stay in that one browser. The camera only works on an https address or on localhost:
