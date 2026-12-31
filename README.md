@@ -119,7 +119,7 @@ What stays possible: someone who gets a password, an unlocked phone or the owner
 What the owner should do:
 
 - [ ] Turn on two-factor sign-in for [Supabase](https://supabase.com/dashboard/account/security), [GitHub](https://github.com/settings/security) and the email account used for them. This matters most: whoever gets in there controls everything.
-- [ ] In [Sign-in providers > Email](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/providers), set the minimum password length to 10, so that the server enforces it too. Leaked password protection there needs a paid plan, so the app does that check itself.
+- [x] In [Sign-in providers > Email](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/providers), set the minimum password length to 10, so that the server enforces it too. Leaked password protection there needs a paid plan, so the app does that check itself.
 - [ ] Once the mail service works (step 2), turn **Confirm email** back on, so nobody can sign up with someone else's address.
 - [ ] Turn off new sign-ups when everyone has joined.
 - [ ] Disconnect Supabase from Claude when it is no longer needed.
