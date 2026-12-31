@@ -13,6 +13,9 @@ Deno.serve(async (req) => {
   if (!key) return reply({ off: true, books: [] });
   const who = await fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/user`, { headers: { apikey: publicKey(), Authorization: req.headers.get("Authorization") ?? "" } });
   if (!who.ok) return reply({ off: true, books: [] });
+  // Only the owner and friends, like the photo reader, so strangers can't use up the Kakao quota.
+  const ok = await fetch(`${Deno.env.get("SUPABASE_URL")}/rest/v1/rpc/take_photo`, { method: "POST", headers: { apikey: publicKey(), Authorization: req.headers.get("Authorization") ?? "", "Content-Type": "application/json" }, body: JSON.stringify({ use_one: false }) });
+  if (!ok.ok || !["ok", "limit"].includes(await ok.json())) return reply({ off: true, books: [] });
   let body: { isbn?: string; query?: string };
   try { body = await req.json(); } catch { return reply({ books: [] }); }
   const isbn = String(body.isbn ?? "").replace(/[^\dX]/gi, ""), q = isbn || String(body.query ?? "").trim().slice(0, 100);

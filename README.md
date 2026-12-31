@@ -3,7 +3,7 @@
 A book library for you and your friends: barcode scanning, covers, Kindle import, and search across everyone's shelves. Plain HTML and JavaScript, no build step.
 
 - `public/`: the website. Only this folder is published.
-- `supabase/schema.sql`, then `supabase/002_history_loans_photos.sql`: the database tables and access rules.
+- `supabase/schema.sql`, then `002_history_loans_photos.sql` and `003_hardening.sql`: the database tables and access rules.
 - `supabase/functions/`: two small server functions, `photo` (shared Claude key) and `korean-books` (Kakao book search).
 - `.github/workflows/pages.yml`: publishes `public/` to GitHub Pages on every push to `main`.
 
@@ -35,7 +35,7 @@ Work from top to bottom. Tick a box by changing `[ ]` to `[x]`. Keys and passwor
 - [ ] Done
 
 1. Open https://alex2905.github.io/Bookshelf/ in the browser where the trial books are.
-2. Tap **Create an account**, enter name, email and a password of at least 8 characters.
+2. Tap **Create an account**, enter name, email and a password of at least 10 characters.
 3. If the app offers to move your trial books, tap **Move them**.
 
 Do this before inviting anyone: the first account counts as the owner for shared photo reading.
@@ -107,6 +107,32 @@ Do this before inviting anyone: the first account counts as the owner for shared
 - [x] Ask before changing a book that is already on the shelf
 - [x] Mark who has borrowed a book, and since when
 
+## Security
+
+How accounts are protected:
+
+- **Passwords** are stored by Supabase as bcrypt hashes, never as text. Nobody can read them, the owner included.
+- **Emails** are in Supabase's protected accounts table. The app has no way to show them to friends. The database owner can see them.
+- **Access rules** in the database, not in the app, decide who reads what. People without an account can read nothing.
+- **New passwords** need 10 characters and are checked against known leaks (Have I Been Pwned). Only the first 5 characters of a fingerprint are sent, never the password.
+- **Changing a password** asks for the current one and signs out other devices. "Sign out on all devices" is under Friends > Your account.
+- **The page** only runs its own scripts, talks only to a fixed list of services, refuses to run inside other sites, and opens Excel files in isolation.
+
+**Attack test, 31 December 2026.** The app was attacked as a stranger (on the live site, reading only) and, on a copy, as a signed-up thief, a friend, an ex-friend and someone holding a stolen session. Emails, password hashes and other people's books could not be read. Three gaps were found and closed in `supabase/003_hardening.sql`: a removed friend could return with the old link, a stolen session could change the account's email, and one account could fill the database.
+
+What stays possible: someone who gets a password, an unlocked phone or the owner's Supabase or GitHub account. That is what the list below is for.
+
+What the owner should do:
+
+- [ ] Turn on two-factor sign-in for [Supabase](https://supabase.com/dashboard/account/security), [GitHub](https://github.com/settings/security) and the email account used for them. This matters most: whoever gets in there controls everything.
+- [ ] In [Sign-in providers > Email](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/providers), set the minimum password length to 10, so that the server enforces it too. Leaked password protection there needs a paid plan, so the app does that check itself.
+- [ ] Once the mail service works (step 2), turn **Confirm email** back on, so nobody can sign up with someone else's address.
+- [ ] Turn off new sign-ups when everyone has joined.
+- [ ] Disconnect Supabase from Claude when it is no longer needed.
+- [ ] Publish only pages you trust under `alex2905.github.io`. They share the browser's storage with this app, where the sign-in is kept.
+
+Never put the secret or service_role key, the database password, or a Claude or Kakao key into this repository.
+
 ## Try it first (no accounts)
 
 Put `public/` online (step 4) without changing `config.js`. Books stay in that one browser. The camera only works on an https address or on localhost:
@@ -116,7 +142,7 @@ Put `public/` online (step 4) without changing `config.js`. Books stay in that o
 ## Set up the shared version
 
 1. **Create the database.** Make a free project at supabase.com and choose an EU region, such as Frankfurt.
-2. **Create the tables.** Open SQL Editor, paste all of `supabase/schema.sql`, and run it once. Do the same with `supabase/002_history_loans_photos.sql`.
+2. **Create the tables.** Open SQL Editor, paste all of `supabase/schema.sql`, and run it once. Do the same with `002_history_loans_photos.sql` and `003_hardening.sql`.
 3. **Turn off "Confirm email"** in the Authentication settings for the Email sign-in provider. Supabase's built-in mail only reaches members of your Supabase team, so friends would never get the message. The trade-off is that addresses are not verified.
 4. **Connect the app.** In the project's API settings, copy the project URL and the publishable (or anon) key into `public/config.js`. That key is meant to be public, because the access rules protect the data. Never put the secret or service_role key there.
 5. **Put it online.** In the GitHub repository, open Settings > Pages and set Source to "GitHub Actions". Then push to `main`, or run "Publish to GitHub Pages" from the Actions tab. On GitHub's free plan the repository must be public. The address is `https://YOUR-NAME.github.io/REPOSITORY/`. Your books are not in the repository, only the app is.
