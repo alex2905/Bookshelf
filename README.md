@@ -16,6 +16,7 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 | Photos of covers and shelves | Live on the phone, better with a Claude key |
 | Import from Kindle, Goodreads, 산책 | Live, real 산책 and Kindle files not yet tested |
 | Start and finish dates, every earlier reading kept | Live |
+| Asks what to do when a book is already on your shelf, with "Read it again" | Live |
 | Read later list | Live |
 | Friends: share lists, borrow paper books | Live, not yet tested with a real friend |
 | Lent out: to whom and since when | Live |
@@ -57,6 +58,7 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 - [x] Korean book source
 - [x] One shared Claude key on the server
 - [x] Keep every reading period
+- [x] Ask before changing a book that is already on the shelf
 - [x] Mark who has borrowed a book, and since when
 
 ## Try it first (no accounts)
@@ -88,6 +90,8 @@ Every book is marked. Only a paper copy can be offered for borrowing, and the da
 ## Start and finish dates
 
 "Start or finish a book" takes a photo or a name. The first time starts the book, the next time finishes it, each with today's date unless you change it. A photo can show the barcode, the cover or the spine. When you read a book again, the earlier dates are kept.
+
+Whenever a book you already have is recognised, by barcode, photo, list or name, the app asks first: did you finish it, are you reading it again, or is it for later? Earlier dates are kept.
 
 ## Photos of covers and shelves
 
