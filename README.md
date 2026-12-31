@@ -21,36 +21,81 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 | Friends: share lists, borrow paper books | Live, not yet tested with a real friend |
 | Lent out: to whom and since when | Live |
 | Password change | Live |
-| Password reset by email | Built, needs step 1 below |
-| Korean titles and covers | Built, needs step 2 below |
-| One shared Claude key for you and your friends | Built, needs step 3 below |
+| Password reset by email | Built, needs step 2 below |
+| Korean titles and covers | Built, needs step 3 below |
+| One shared Claude key for you and your friends | Built, needs step 4 below |
 
 ## To do
 
-**Finish the setup (owner)**
+Work from top to bottom. Tick a box by changing `[ ]` to `[x]`. Keys and passwords go only where the steps say, never into this repository.
 
-1. Password reset by email
-   - [ ] In Supabase > Authentication > URL Configuration, set Site URL to `https://alex2905.github.io/Bookshelf/` and add the same address under Redirect URLs
-   - [ ] In Authentication > SMTP, enter a mail service. Without one, only members of your Supabase team get the email, at most 2 an hour
-2. Korean books
-   - [ ] Create a free app at developers.kakao.com and copy its REST API key
-   - [ ] Save it in Supabase > Edge Functions > Secrets as `KAKAO_REST_KEY`
-3. Shared photo reading
-   - [ ] Create a Claude API key at platform.claude.com, add credit and set a low spending limit
-   - [ ] Save it in Supabase > Edge Functions > Secrets as `ANTHROPIC_API_KEY`
+### 1. Create the owner's account (2 minutes)
 
-**Test on a phone**
+- [ ] Done
 
-- [ ] Create the first account (it must be the owner's, see "Shared photo reading") and move the trial books
-- [ ] Scan barcodes with the real camera
-- [ ] Photograph a cover and a shelf of 5 to 10 books
-- [ ] Import a real 산책 (Sanchaek) export and the Kindle list
-- [ ] Start and finish a book, and check both dates
-- [ ] Reset the password by email
-- [ ] Share, borrow and return a book with one friend, then invite the others
-- [ ] Turn off new sign-ups once everyone has joined
+1. Open https://alex2905.github.io/Bookshelf/ in the browser where the trial books are.
+2. Tap **Create an account**, enter name, email and a password of at least 8 characters.
+3. If the app offers to move your trial books, tap **Move them**.
 
-**Done**
+Do this before inviting anyone: the first account counts as the owner for shared photo reading.
+
+### 2. Password reset by email (15 minutes)
+
+- [ ] Address set
+- [ ] Mail service set
+- [ ] Tested
+
+1. Open [URL Configuration](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/url-configuration).
+2. Set **Site URL** to `https://alex2905.github.io/Bookshelf/`, add the same address under **Redirect URLs**, and save.
+3. Set up a mail service, so that friends get the email too. Without one, Supabase only writes to members of your Supabase team, at most 2 emails an hour. Example with Gmail:
+   1. In your Google account, turn on 2-Step Verification, then create an app password at https://myaccount.google.com/apppasswords.
+   2. Open [SMTP settings](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/smtp) and turn on custom SMTP.
+   3. Host `smtp.gmail.com`, port `465`, username and sender address: your Gmail address, password: the app password, sender name: `Bookshelf`. Save.
+4. Test: sign out, tap **Forgot password?**, enter your email, open the link in the email and choose a new password.
+
+### 3. Korean titles and covers (10 minutes, optional)
+
+- [ ] Key saved
+- [ ] Tested
+
+1. Sign in at https://developers.kakao.com, open **내 애플리케이션** (My applications) and add an application. Any name works.
+2. Copy its **REST API key** (REST API 키), not the admin key.
+3. Open [Edge Function Secrets](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/functions/secrets), add the name `KAKAO_REST_KEY`, paste the key and save.
+4. Test: reload the app, go to **Read later > Add a book for later**, type a Korean title and tap **Find**.
+
+### 4. Photo reading with Claude, shared with friends (10 minutes, optional)
+
+- [ ] Key saved
+- [ ] Tested
+
+1. Sign in at https://platform.claude.com and add credit. Max, Ultra and Team plans can claim monthly API credits instead.
+2. Set a low monthly spending limit. You pay for your friends' photos too, roughly 1 to 3 US cents each.
+3. Create an API key and copy it.
+4. Open [Edge Function Secrets](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/functions/secrets), add the name `ANTHROPIC_API_KEY`, paste the key and save.
+5. Test: reload the app and open **Add books**. **Photo reading** should say "by Claude, shared key". Photograph a shelf.
+
+### 5. Test on the phone (20 minutes)
+
+- [ ] **Barcode:** tap **Scan**, allow the camera, hold the barcode on the back cover in the frame. Scan 3 books, tap **Review**, save.
+- [ ] **Photos:** **Add books > Photograph covers or a shelf**. Try one cover, then 5 to 10 spines, close up and in good light.
+- [ ] **산책 (Sanchaek):** export the Excel-compatible file in 산책, then **Add books > Upload a list**. If asked, choose which column is the title.
+- [ ] **Kindle:** on a computer, export the library as CSV with a Kindle list extension for Chrome, then upload it the same way.
+- [ ] **Reading dates:** **Start or finish a book**, start one, log it again and finish it. Tap the book and check both dates.
+- [ ] **Same book again:** scan a finished book. The app should ask, and offer **Read it again**.
+
+### 6. Invite friends
+
+- [ ] One friend tested
+- [ ] Others invited
+- [ ] New sign-ups turned off
+
+1. Tell friends that they see each other's ratings, notes and reading dates, and that you can see the database as its owner.
+2. **Friends > Share link**, and send it to one friend. They create an account and tap **Yes, share**.
+3. Check that you see each other's books. Then lend one: tap the book, fill in **Lent to**, save, and tap **Returned** later.
+4. Invite the others the same way.
+5. When everyone has joined, open [Sign-in providers](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/providers), turn off **Allow new users to sign up** and save.
+
+### Done
 
 - [x] Supabase project and tables, email confirmation off, app connected
 - [x] Password reset and password change
@@ -115,7 +160,7 @@ Export the Excel-compatible file in 산책, then use Add books > Upload a list. 
 ## Good to know
 
 - **Free database:** Supabase pauses free projects after about a week without use. You resume them in the dashboard. Export a CSV now and then as a backup.
-- **Forgotten password:** "Forgot password?" sends a link once the mail setup under To do is finished. Until then, run this in the SQL Editor:
+- **Forgotten password:** "Forgot password?" sends a link once step 2 under To do is finished. Until then, run this in the SQL Editor:
 
       update auth.users set encrypted_password = extensions.crypt('NEW-PASSWORD', extensions.gen_salt('bf')) where email = 'friend@example.com';
 
