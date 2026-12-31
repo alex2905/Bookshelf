@@ -10,19 +10,20 @@
 
 <div id="gate" class="wrap" hidden><form id="auth" class="card"><h2 id="ah">Sign in</h2>
 <label id="nw" hidden>Your name, as friends see it<input id="a-n" maxlength="60" autocomplete="name"></label>
-<label>Email<input id="a-e" type="email" required autocomplete="email"></label>
-<label>Password<input id="a-p" type="password" required minlength="8" autocomplete="current-password"></label>
-<p id="aerr" role="alert"></p><div class="end"><button class="go" id="abtn">Sign in</button><button type="button" class="bare" id="aswap">Create an account</button></div></form></div>
+<p id="ahint" class="hint" hidden></p><label id="ew">Email<input id="a-e" type="email" required autocomplete="email"></label>
+<label id="pw">Password<input id="a-p" type="password" required minlength="8" autocomplete="current-password"></label>
+<p id="aerr" role="alert"></p><div class="end"><button class="go" id="abtn">Sign in</button><button type="button" class="bare" id="aswap">Create an account</button><button type="button" class="bare" id="aforgot">Forgot password?</button></div></form></div>
 
-<main id="app" hidden><div class="wrap"><nav role="tablist"><button role="tab" data-v="mine">My shelf</button><button role="tab" data-v="all">Everyone</button><button role="tab" data-v="people">Friends</button></nav>
+<main id="app" hidden><div class="wrap"><nav role="tablist"><button role="tab" data-v="mine">My shelf</button><button role="tab" data-v="later">Read later</button><button role="tab" data-v="all">Everyone</button><button role="tab" data-v="people">Friends</button></nav>
 <p id="msg" role="status" hidden></p>
-<section id="now" class="card"><h2>Reading now</h2><ul id="nowl"></ul><button id="log" class="go">Start or finish a book</button></section>
+<section id="now" class="card"><h2>Reading now</h2><ul id="nowl"></ul><button id="log" class="go">Start or finish a book</button><div id="outw" hidden><h2 style="margin-top:18px">Lent out</h2><ul id="outl"></ul></div></section>
+<section id="laterh" class="card" hidden><h2>Read later</h2><p>Books you want to read. Add one by photo, barcode or name.</p><button id="addlater" class="go">Add a book for later</button></section>
 <div class="tools" id="tools"><input id="q" type="search" aria-label="Search" placeholder="Title, author, ISBN or note">
 <select id="fs" aria-label="Status"></select><select id="ff" aria-label="Format"></select><select id="fp" aria-label="Person"></select><select id="so" aria-label="Sort"></select>
 <select id="look" aria-label="Look"><option value="cover">Covers</option><option value="spine">Spines</option></select>
 <label class="tick" id="lendw"><input type="checkbox" id="fl">Paper books I can borrow</label></div>
 <div id="empty" class="card" hidden></div></div>
-<div id="shelf"></div><div class="wrap"><ul id="list"></ul><div id="ppl"></div>
+<div id="shelf"></div><div class="wrap"><ul id="list"></ul><ul id="laterl" hidden></ul><div id="ppl"></div>
 <div id="foot" class="end"><button id="covers" class="bare">Find missing covers</button><button id="csv" class="bare">Export as CSV</button></div></div></main>
 
 <dialog id="dadd" aria-labelledby="ha"><h2 id="ha">Add books</h2>
@@ -30,7 +31,7 @@
 <label class="big file"><input type="file" id="fpic" accept="image/*" multiple><b>Photograph covers or a shelf</b><small>Guesses title and author, then checks each book online</small></label>
 <label class="big file"><input type="file" id="fcsv" accept=".csv,.tsv,.txt,.xlsx,.xls"><b>Upload a list</b><small>CSV or Excel from a Kindle exporter, 산책, Goodreads or another book app</small></label>
 <label>Or paste titles, one per line: Title - Author<textarea id="ptxt" rows="4"></textarea></label>
-<details id="ai"><summary>Photo reading: <span id="aimode"></span></summary><p class="hint">Without a key, text is read on this phone. That is free, but only suits clear, plain lettering. With your own Claude API key, photos go to Anthropic, which reads shelves and artistic covers far better, for about 1 to 3 US cents a photo. The key is kept only in this browser. Set a low spending limit for it, and don’t use this on a shared device.</p>
+<details id="ai"><summary>Photo reading: <span id="aimode"></span></summary><label class="tick"><input type="checkbox" id="aihere">Always read photos on this phone</label><p class="hint" id="aishared" hidden>The owner of this app shares a Claude key. Your photos go through the app’s server to Anthropic, and are not stored in the app. Up to 30 photos a day.</p><p class="hint">Without a key, text is read on this phone. That is free, but only suits clear, plain lettering. With your own Claude API key, photos go to Anthropic, which reads shelves and artistic covers far better, for about 1 to 3 US cents a photo. The key is kept only in this browser. Set a low spending limit for it, and don’t use this on a shared device.</p>
 <label>Claude API key<input id="aikey" type="password" autocomplete="off" placeholder="sk-ant-…"></label><div class="end"><button id="aisave" type="button">Save key</button><button id="aidel" type="button" class="bare">Remove key</button></div></details>
 <div class="end"><button id="bpaste" class="go">Read the list</button><button id="bone">Enter one book</button><button class="bare" data-close>Close</button></div></div>
 <div id="s2" hidden><p id="rmsg" role="status"></p><div class="two"><label>Status, if none is given<select id="rs"></select></label><label>Format, if none is given<select id="rf"></select></label></div>
@@ -46,18 +47,19 @@
 <div id="l1"><label class="big file"><input type="file" id="l-pic" accept="image/*"><b>Add a photo</b><small>Front cover, spine or barcode. The book is guessed, then checked online.</small></label>
 <p id="lmsg" role="status"></p><ul id="lnow" class="picks"></ul>
 <form id="lform" class="inline"><input id="l-name" aria-label="Book name" placeholder="Or type the book’s name" maxlength="300" autocomplete="off"><button>Find</button></form><ul id="lhits" class="picks"></ul></div>
-<div id="l2" hidden><p id="lbook"></p><p id="lwhy" class="hint"></p><div class="two"><label>Date<input id="l-date" type="date" required></label><label id="lfw">Format<select id="l-format"></select></label><label id="lrw">Rating, if you finished<select id="l-rating"><option value="0">–</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label></div>
-<p id="lerr" role="alert"></p><div class="end"><button id="l-start">Start reading</button><button id="l-end">I finished it</button><button id="l-back" class="bare">Back</button></div></div>
+<div id="l2" hidden><p id="lbook"></p><p id="lwhy" class="hint"></p><div class="two"><label id="ldw">Date<input id="l-date" type="date" required></label><label id="lfw">Format<select id="l-format"></select></label><label id="lrw">Rating, if you finished<select id="l-rating"><option value="0">–</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label></div>
+<p id="lerr" role="alert"></p><div class="end"><button id="l-later" class="go">Read later</button><button id="l-start">Start reading</button><button id="l-end">I finished it</button><button id="l-back" class="bare">Back</button></div></div>
 <div class="end"><button class="bare" data-close>Close</button></div></dialog>
 
 <dialog id="ded" aria-labelledby="he"><h2 id="he"></h2><form id="form"><div class="two">
 <label class="w">Title<input id="e-title" required maxlength="300"></label><label class="w">Author<input id="e-author" maxlength="200"></label><div class="w row" id="e-f"></div>
 <label>Status<select id="e-status"></select></label><label>Rating<select id="e-rating"><option value="0">–</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
 <label>Started on<input id="e-started" type="date"></label><label>Finished on<input id="e-finished" type="date"></label><label>ISBN<input id="e-isbn" inputmode="numeric" maxlength="20"></label>
+<div class="w" id="e-earlier"></div>
 <label class="w">Link to read it<input id="e-url" type="url" pattern="https://.*" title="A link that starts with https://" placeholder="https://"></label>
 <label class="w">Cover image link<input id="e-cover" type="url" pattern="https://.*" title="A link that starts with https://" placeholder="Filled in when a cover is found"></label>
 <label class="w">Note (friends can see it)<textarea id="e-note" rows="3" maxlength="2000"></textarea></label>
-<label class="tick w" id="lendrow"><input type="checkbox" id="e-lend">Friends can borrow the paper copy</label><p class="w hint" id="nolend">E-books and audiobooks show as not for lending.</p></div>
+<label class="tick w" id="lendrow"><input type="checkbox" id="e-lend">Friends can borrow the paper copy</label><label id="outto">Lent to (only you see the name)<input id="e-person" maxlength="60" autocomplete="off"></label><label id="outon">Lent out since<input id="e-lent" type="date"></label><p class="w hint" id="nolend">E-books and audiobooks show as not for lending.</p></div>
 <div class="end"><button class="go">Save</button><a id="open" target="_blank" rel="noopener">Open to read</a><button type="button" id="del" class="bare">Remove</button><button type="button" class="bare" data-close>Close</button></div></form></dialog>
 
 <dialog id="dinf" aria-labelledby="hi"><h2 id="hi"></h2><div id="inf"></div><div class="end"><button id="want" class="go">Add to my want-to-read</button><button class="bare" data-close>Close</button></div></dialog>

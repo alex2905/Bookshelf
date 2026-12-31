@@ -14,7 +14,8 @@ Reply with only a JSON array: [{"title":"...","author":"..."}]. Use the title an
       body: JSON.stringify({ model: window.CONFIG?.claudeModel || 'claude-sonnet-5-6', max_tokens: 8000, messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } }, { type: 'text', text: ASK }] }] }) });
     const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(r.status === 401 ? 'Claude did not accept the API key. Check it under Photo reading.' : /credit/i.test(j.error?.message) ? 'Your Claude API account has no credit left.' : r.status === 429 || r.status === 529 ? 'Claude is busy. Try again in a minute.' : 'Claude could not read the photo. ' + (j.error?.message || ''));
     const t = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join(''), a = t.indexOf('['), z = t.lastIndexOf(']'); let l = []; try { l = JSON.parse(t.slice(a, z + 1)); } catch { throw Error('Claude’s answer was cut off. Try a photo with fewer books.'); }
-    return l.filter(b => b && typeof b.title === 'string' && b.title.trim()).map(b => ({ title: b.title.trim().slice(0, 300), author: String(b.author || '').trim().slice(0, 200) })); }
+    return tidy(l); }
+  const tidy = l => (Array.isArray(l) ? l : []).filter(b => b && typeof b.title === 'string' && b.title.trim()).map(b => ({ title: b.title.trim().slice(0, 300), author: String(b.author || '').trim().slice(0, 200) }));
 
   /* on this device */
   let ocr; const worker = () => ocr ||= (async () => { if (!window.Tesseract) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'vendor/ocr/tesseract.min.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
@@ -36,8 +37,13 @@ Reply with only a JSON array: [{"title":"...","author":"..."}]. Use the title an
       if (found.size && turn === 0) break; }
     if (!any) return []; return [...found.values()]; }
 
+  // The shared reader: our server function, which holds one key for the owner and friends.
+  const only = { get: () => { try { return localStorage.getItem('photosHere') === '1'; } catch { return false; } }, set: v => localStorage.setItem('photosHere', v ? '1' : '') };
+  let shared = false; const ask = async () => shared = !!(await Store.fn('photo', { check: true }))?.ready, mode = () => only.get() ? 'here' : key.get() ? 'key' : shared ? 'shared' : 'here';
+  async function server(m) { const d = await Store.fn('photo', { image: canvas(m, 2576).toDataURL('image/jpeg', .85).split(',')[1] }); if (d?.books) return tidy(d.books); throw Error(d?.why === 'limit' ? 'Today’s limit for photos read by Claude is reached. Try tomorrow, or switch to reading on this phone.' : d?.error === 'busy' ? 'Claude is busy. Try again in a minute.' : d?.error === 'cut off' ? 'Claude’s answer was cut off. Try a photo with fewer books.' : 'Claude could not read the photo. Try again.'); }
+
   // Returns [{title, author, cover, ok}], ok meaning a catalogue has the same book.
-  async function read(file, say) { const m = await createImageBitmap(file); if (!key.get()) return device(m, say); say('Claude is looking at the photo…'); const l = await claude(m), out = []; let i = 0;
+  async function read(file, say) { const m = await createImageBitmap(file); const how = mode(); if (how === 'here') return device(m, say); say('Claude is looking at the photo…'); const l = await (how === 'key' ? claude : server)(m), out = []; let i = 0;
     for (const b of l) { say(`Checking online, ${++i} of ${l.length}…`); const [c] = await Promise.all([Books.check(b), wait(l.length > 3 ? 1000 : 0)]); out.push(c ? { ...b, ...c, ok: true } : { ...b, cover: '', ok: false }); } return out; }
-  return { read, key };
+  return { read, key, only, ask, mode };
 })();
