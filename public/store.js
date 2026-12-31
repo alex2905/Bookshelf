@@ -14,12 +14,12 @@ const Store = (() => {
   }
   // A link from a reset email comes back as #...type=recovery, or #error=... when it has expired.
   const hash = location.hash, link = /[#&]type=recovery/.test(hash) ? 'reset' : /[#&]error(_code)?=/.test(hash) ? 'expired' : '';
-  const sb = supabase.createClient(c.supabaseUrl, c.supabaseKey); let me;
+  const sb = supabase.createClient(c.supabaseUrl, c.supabaseKey); let me, email = '';
   if (link === 'expired') history.replaceState(null, '', location.pathname);
   const ok = ({ data, error }) => { if (error) throw error; return data; };
   async function all() { const out = []; for (let i = 0; ; i += 1000) { const r = ok(await sb.from('books').select('*').order('id').range(i, i + 999)); out.push(...r); if (r.length < 1000) return out; } }
   return { local, link,
-    session: async () => { me = (await sb.auth.getSession()).data.session?.user.id; return !!me; },
+    session: async () => { const u = (await sb.auth.getSession()).data.session?.user; me = u?.id; email = u?.email || ''; return !!me; },
     signIn: async (email, password) => ok(await sb.auth.signInWithPassword({ email, password })),
     signUp: async (email, password, name) => ok(await sb.auth.signUp({ email, password, options: { data: { name } } })),
     forgot: async email => ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })),
@@ -32,7 +32,7 @@ const Store = (() => {
     // How often a password appears in known leaks. Only the first 5 characters of its SHA-1 leave the device.
     leaked: async p => { try { const h = [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(p)))].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase(), c = new AbortController(), t = setTimeout(() => c.abort(), 5000), r = await fetch('https://api.pwnedpasswords.com/range/' + h.slice(0, 5), { headers: { 'Add-Padding': 'true' }, signal: c.signal }); clearTimeout(t); if (!r.ok) return 0; return +((await r.text()).split(/\r?\n/).find(l => l.startsWith(h.slice(5) + ':'))?.split(':')[1] || 0); } catch { return 0; } },
     signOut: () => sb.auth.signOut({ scope: 'local' }), signOutAll: async () => { const { error } = await sb.auth.signOut({ scope: 'global' }); if (error) throw error; },
-    load: async () => { const [people, books, code, out] = await Promise.all([sb.from('profiles').select('id,name').then(ok), all(), sb.from('invites').select('code').maybeSingle().then(ok), sb.from('loans').select('book,person').then(ok)]); return { me, people, books, code: code?.code || '', loans: Object.fromEntries(out.map(l => [l.book, l.person])) }; },
+    load: async () => { const [people, books, code, out] = await Promise.all([sb.from('profiles').select('id,name').then(ok), all(), sb.from('invites').select('code').maybeSingle().then(ok), sb.from('loans').select('book,person').then(ok)]); return { me, email, people, books, code: code?.code || '', loans: Object.fromEntries(out.map(l => [l.book, l.person])) }; },
     save: async bs => { for (let i = 0; i < bs.length; i += 200) ok(await sb.from('books').upsert(bs.slice(i, i + 200).map(b => ({ ...row(b), owner: me })))); },
     remove: async id => ok(await sb.from('books').delete().eq('id', id)),
     rename: async name => ok(await sb.from('profiles').update({ name }).eq('id', me)),

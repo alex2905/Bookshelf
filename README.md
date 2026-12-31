@@ -21,7 +21,7 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 | ISBN suggestions for books added by name or cover | Live |
 | Friends: share lists, borrow paper books | Live, not yet tested with a real friend |
 | Lent out: to whom and since when | Live |
-| Password change | Live |
+| Profile page: name, password, sign out, delete account | Live |
 | Password reset by email | Built, needs step 2 below |
 | Korean titles and covers | Built, needs step 3 below |
 | One shared Claude key for you and your friends | Built, needs step 4 below |
@@ -46,7 +46,7 @@ Work from top to bottom. Tick a box by changing `[ ]` to `[x]`. Keys and passwor
    1. In your Google account, turn on 2-Step Verification, then create an app password at https://myaccount.google.com/apppasswords.
    2. Open [SMTP settings](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/smtp) and turn on custom SMTP.
    3. Host `smtp.gmail.com`, port `465`, username and sender address: your Gmail address, password: the app password, sender name: `Bookshelf`. Save.
-4. Test: sign out, tap **Forgot password?**, enter your email, open the link in the email and choose a new password.
+4. Test: tap the round button at the top, then **Sign out**. Tap **Forgot password?**, enter your email, open the link in the email and choose a new password.
 
 ### 3. Korean titles and covers (10 minutes, optional)
 
@@ -109,7 +109,7 @@ How accounts are protected:
 - **Emails** are in Supabase's protected accounts table. The app has no way to show them to friends. The database owner can see them.
 - **Access rules** in the database, not in the app, decide who reads what. People without an account can read nothing.
 - **New passwords** need 10 characters and are checked against known leaks (Have I Been Pwned). Only the first 5 characters of a fingerprint are sent, never the password.
-- **Changing a password** asks for the current one and signs out other devices. "Sign out on all devices" is under Friends > Your account.
+- **Changing a password** asks for the current one and signs out other devices. "Sign out on all devices" is on your profile page, the round button at the top.
 - **The page** only runs its own scripts, talks only to a fixed list of services, refuses to run inside other sites, and opens Excel files in isolation.
 
 **Attack test, 31 December 2026.** The app was attacked as a stranger (on the live site, reading only) and, on a copy, as a signed-up thief, a friend, an ex-friend and someone holding a stolen session. Emails, password hashes and other people's books could not be read. Three gaps were found and closed in `supabase/003_hardening.sql`: a removed friend could return with the old link, a stolen session could change the account's email, and one account could fill the database.
