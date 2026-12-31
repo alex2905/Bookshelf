@@ -22,7 +22,7 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 | Friends: share lists, borrow paper books | Live, not yet tested with a real friend |
 | Lent out: to whom and since when | Live |
 | Profile page: name, password, sign out, delete account | Live |
-| Password reset by email | Built, needs step 2 below |
+| Password reset by email | Live, tested by the owner. For friends, check the mail service in step 2 |
 | Korean titles and covers | Built, needs step 3 below |
 | One shared Claude key for you and your friends | Built, needs step 4 below |
 
@@ -38,7 +38,7 @@ Work from top to bottom. Tick a box by changing `[ ]` to `[x]`. Keys and passwor
 
 - [x] Address set (31 December 2026)
 - [ ] Mail service set
-- [ ] Tested
+- [x] Tested by the owner (31 December 2026)
 
 1. Open [URL Configuration](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/url-configuration).
 2. Set **Site URL** to `https://alex2905.github.io/Bookshelf/`, add the same address under **Redirect URLs**, and save.
