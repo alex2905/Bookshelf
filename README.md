@@ -30,15 +30,9 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 
 Work from top to bottom. Tick a box by changing `[ ]` to `[x]`. Keys and passwords go only where the steps say, never into this repository.
 
-### 1. Create the owner's account (2 minutes)
+### 1. Create the owner's account
 
-- [ ] Done
-
-1. Open https://alex2905.github.io/Bookshelf/ in the browser where the trial books are.
-2. Tap **Create an account**, enter name, email and a password of at least 10 characters.
-3. If the app offers to move your trial books, tap **Move them**.
-
-Do this before inviting anyone: the first account counts as the owner for shared photo reading.
+- [x] Done on 31 December 2026
 
 ### 2. Password reset by email (15 minutes)
 
