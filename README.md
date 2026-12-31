@@ -36,7 +36,7 @@ Work from top to bottom. Tick a box by changing `[ ]` to `[x]`. Keys and passwor
 
 ### 2. Password reset by email (15 minutes)
 
-- [ ] Address set
+- [x] Address set (31 December 2026)
 - [ ] Mail service set
 - [ ] Tested
 
