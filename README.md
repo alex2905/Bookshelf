@@ -34,19 +34,36 @@ Work from top to bottom. Tick a box by changing `[ ]` to `[x]`. Keys and passwor
 
 - [x] Done on 31 December 2026
 
-### 2. Password reset by email (15 minutes)
+### 2. Password reset by email (10 minutes left)
 
 - [x] Address set (31 December 2026)
-- [ ] Mail service set
-- [x] Tested by the owner (31 December 2026)
+- [x] Reset tested by the owner (31 December 2026)
+- [ ] Own mail service set up
+- [ ] Reset tested again, email comes from your own address
 
-1. Open [URL Configuration](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/url-configuration).
-2. Set **Site URL** to `https://alex2905.github.io/Bookshelf/`, add the same address under **Redirect URLs**, and save.
-3. Set up a mail service, so that friends get the email too. Without one, Supabase only writes to members of your Supabase team, at most 2 emails an hour. Example with Gmail:
-   1. In your Google account, turn on 2-Step Verification, then create an app password at https://myaccount.google.com/apppasswords.
-   2. Open [SMTP settings](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/smtp) and turn on custom SMTP.
-   3. Host `smtp.gmail.com`, port `465`, username and sender address: your Gmail address, password: the app password, sender name: `Bookshelf`. Save.
-4. Test: tap the round button at the top, then **Sign out**. Tap **Forgot password?**, enter your email, open the link in the email and choose a new password.
+The reset works, but the emails still come from Supabase's built-in test sender (`noreply@mail.app.supabase.io`). It sends about 2 emails an hour and is meant only for members of your Supabase team, so friends may get nothing. Set up your own sender before you invite them. With Gmail:
+
+1. In your Google account, turn on [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification). App passwords only exist once it is on.
+2. Open [App passwords](https://myaccount.google.com/apppasswords), type the name `Bookshelf` and tap **Create**. Copy the 16 letters. Google shows them only once.
+3. Open the [Supabase mail settings](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/smtp) and turn on **custom SMTP**.
+4. Fill in the fields and save:
+
+   | Field | Value |
+   | --- | --- |
+   | Sender email | your Gmail address |
+   | Sender name | `Bookshelf` |
+   | Host | `smtp.gmail.com` |
+   | Port | `465` |
+   | Username | your Gmail address |
+   | Password | the app password, without spaces |
+
+5. Test: in Bookshelf, tap the round button at the top, then **Sign out**. Tap **Forgot password?** and enter your email. The email should now come from your Gmail address.
+6. Open the link and choose a new password. Your current one is refused.
+7. Turn **Confirm email** on under [Sign-in providers](https://supabase.com/dashboard/project/ymdzbdsbcwqkmuvjuusw/auth/providers), so nobody can sign up with a wrong or someone else's address.
+
+If no email arrives: check spam, then check the host, port and app password. Changing your Google password deletes app passwords, so create a new one after that. Friends see your Gmail address as the sender. If you don't want that, use a separate Gmail account.
+
+The app password belongs only in Supabase, never in this repository or a chat.
 
 ### 3. Korean titles and covers (10 minutes, optional)
 
