@@ -56,11 +56,12 @@
 <label>Status<select id="e-status"></select></label><label>Rating<select id="e-rating"><option value="0">–</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
 <label>Started on<input id="e-started" type="date"></label><label>Finished on<input id="e-finished" type="date"></label><label>ISBN<input id="e-isbn" inputmode="numeric" maxlength="20"></label>
 <div class="w" id="e-earlier"></div>
+<div class="w" id="e-isbns"></div>
 <label class="w">Link to read it<input id="e-url" type="url" pattern="https://.*" title="A link that starts with https://" placeholder="https://"></label>
 <label class="w">Cover image link<input id="e-cover" type="url" pattern="https://.*" title="A link that starts with https://" placeholder="Filled in when a cover is found"></label>
 <label class="w">Note (friends can see it)<textarea id="e-note" rows="3" maxlength="2000"></textarea></label>
 <label class="tick w" id="lendrow"><input type="checkbox" id="e-lend">Friends can borrow the paper copy</label><label id="outto">Lent to (only you see the name)<input id="e-person" maxlength="60" autocomplete="off"></label><label id="outon">Lent out since<input id="e-lent" type="date"></label><p class="w hint" id="nolend">E-books and audiobooks show as not for lending.</p></div>
-<div class="end"><button class="go">Save</button><a id="open" target="_blank" rel="noopener">Open to read</a><button type="button" id="del" class="bare">Remove</button><button type="button" class="bare" data-close>Close</button></div></form></dialog>
+<div class="end"><button class="go">Save</button><a id="open" target="_blank" rel="noopener">Open to read</a><button type="button" id="move" class="bare"></button><button type="button" id="del" class="bare">Remove</button><button type="button" class="bare" data-close>Close</button></div></form></dialog>
 
 <dialog id="dinf" aria-labelledby="hi"><h2 id="hi"></h2><div id="inf"></div><div class="end"><button id="want" class="go">Add to my want-to-read</button><button class="bare" data-close>Close</button></div></dialog>
 <dialog id="dyes" aria-labelledby="hy"><h2 id="hy"></h2><p id="ytxt"></p><div class="end"><button id="yes" class="go"></button><button class="bare" data-close>Cancel</button></div></dialog>

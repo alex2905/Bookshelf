@@ -9,7 +9,7 @@ const Scan = (() => {
   // Finds an ISBN barcode in a photo, at several sizes and turned sideways. '' when there is none.
   async function photo(file) { const m = await createImageBitmap(file), c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
     if ('BarcodeDetector' in window) try { for (const b of await new BarcodeDetector({ formats: ['ean_13'] }).detect(m)) if (isbn(b.rawValue)) return isbn(b.rawValue); } catch {}
-    const read = await zx(); for (const size of [1200, 700, 2000]) for (const side of [0, 1]) { const k = Math.min(1, size / Math.max(m.width, m.height)), w = Math.round(m.width * k), h = Math.round(m.height * k); c.width = side ? h : w; c.height = side ? w : h; if (side) { x.translate(h, 0); x.rotate(Math.PI / 2); } x.drawImage(m, 0, 0, w, h); const i = isbn(read(c)); if (i) return i; await new Promise(r => setTimeout(r)); }
+    const read = await zx(); for (const size of [1200, 700]) for (const side of [0, 1]) { const k = Math.min(1, size / Math.max(m.width, m.height)), w = Math.round(m.width * k), h = Math.round(m.height * k); c.width = side ? h : w; c.height = side ? w : h; if (side) { x.translate(h, 0); x.rotate(Math.PI / 2); } x.drawImage(m, 0, 0, w, h); const i = isbn(read(c)); if (i) return i; await new Promise(r => setTimeout(r)); }
     return ''; }
   async function reader() {
     if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats().catch(() => [])).includes('ean_13')) { const d = new BarcodeDetector({ formats: ['ean_13'] }); return async v => (await d.detect(v)).map(x => x.rawValue); }

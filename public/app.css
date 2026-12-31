@@ -43,3 +43,4 @@ nav button{padding-inline:10px;white-space:nowrap}@media(max-width:380px){nav{ga
 #rev>.own2{display:block}#rev .own2 select{margin:2px 0 6px 28px;width:calc(100% - 28px)}
 #l2 .end button{flex:1 1 100%}@media(min-width:520px){#l2 .end button{flex:0 1 auto}}
 #l2 .end .go{order:-1}
+#e-isbns:empty{display:none}#e-isbns p{margin:12px 0 4px;font-size:14px}#e-isbns .ed{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;width:100%;text-align:start;margin-top:6px;background:none;font-weight:400}#e-isbns img,#e-isbns i{width:34px;height:50px;object-fit:cover;border-radius:2px;background:var(--line)}#e-isbns small{display:block;font-size:14px;color:var(--soft)}

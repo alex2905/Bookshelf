@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
   if (body.check) return reply({ ready: true });
 
   const a = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "content-type": "application/json", "x-api-key": secret, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: Deno.env.get("CLAUDE_MODEL") ?? "claude-sonnet-5-6", max_tokens: 8000, messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } }, { type: "text", text: ASK }] }] }) });
+    body: JSON.stringify({ model: Deno.env.get("CLAUDE_MODEL") ?? "claude-sonnet-5-6", max_tokens: 8000, output_config: { effort: "low" }, messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } }, { type: "text", text: ASK }] }] }) });
   if (!a.ok) { console.error("claude", a.status, (await a.text()).slice(0, 300)); return reply({ ready: true, error: a.status === 429 || a.status === 529 ? "busy" : "claude" }); }
   const text = ((await a.json()).content ?? []).filter((b: { type: string }) => b.type === "text").map((b: { text: string }) => b.text).join("");
   try { return reply({ ready: true, books: JSON.parse(text.slice(text.indexOf("["), text.lastIndexOf("]") + 1)) }); } catch { return reply({ ready: true, error: "cut off" }); }

@@ -18,6 +18,7 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 | Start and finish dates, every earlier reading kept | Live |
 | Asks what to do when a book is already on your shelf, with "Read it again" | Live |
 | Read later list | Live |
+| ISBN suggestions for books added by name or cover | Live |
 | Friends: share lists, borrow paper books | Live, not yet tested with a real friend |
 | Lent out: to whom and since when | Live |
 | Password change | Live |
@@ -137,6 +138,14 @@ Every book is marked. Only a paper copy can be offered for borrowing, and the da
 "Start or finish a book" takes a photo or a name. The first time starts the book, the next time finishes it, each with today's date unless you change it. A photo can show the barcode, the cover or the spine. When you read a book again, the earlier dates are kept.
 
 Whenever a book you already have is recognised, by barcode, photo, list or name, the app asks first: did you finish it, are you reading it again, or is it for later? Earlier dates are kept.
+
+## Wrong list?
+
+Tap a book and choose "Move to Read later" or "Move to my shelf". If you don't own a copy, also untick its format in the form.
+
+## ISBN suggestions
+
+If a book has no ISBN, its form lists matching editions with cover, publisher and year. Tap the one that matches your back cover, then save. After adding a single book without an ISBN, the message offers "Add ISBN".
 
 ## Photos of covers and shelves
 
