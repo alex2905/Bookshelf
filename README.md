@@ -25,7 +25,7 @@ A book library for you and your friends: barcode scanning, covers, Kindle import
 **Share with friends**
 
 - [x] Create the Supabase project in an EU region and run `supabase/schema.sql`
-- [ ] Turn off "Confirm email" in Supabase
+- [x] Turn off "Confirm email" in Supabase
 - [x] Put the project URL and publishable key into `public/config.js`
 - [ ] Sign up in the app and accept the offer to move the trial books
 - [ ] Test sharing and borrowing with one friend, then invite the others
